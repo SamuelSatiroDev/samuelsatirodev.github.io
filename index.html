@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel Sátiro — Desenvolvedor Unity Sênior</title>
+<meta name="description" content="Portfólio de Samuel Sátiro, desenvolvedor Unity sênior.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<style>
+  :root {
+    --fundo: #1b1828; --card: #2a2539; --texto: #fff1de; --suave: #b9b0cc;
+    --destaque: #ff5d5d; --borda: #08070c; --ponto: #ffffff08; --titulo: #ff8585;
+  }
+  [data-tema="claro"] {
+    --fundo: #f3f5fa; --card: #ffffff; --texto: #161b28; --suave: #505a6e;
+    --borda: #161b28; --ponto: #00000018; --titulo: #c22f2f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; font-family: system-ui, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5; color: var(--texto);
+    background-color: var(--fundo);
+    background-image: radial-gradient(var(--ponto-bolinha) 1.3px, transparent 1.3px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' preserveAspectRatio='xMidYMid slice' fill='none' stroke='%23b9a6d9' stroke-opacity='.13' stroke-width='1.5'%3E%3Cpath d='M173 820L175 825L177 830L177 835L176 840L173 845L169 848L163 850L158 852L152 852L147 852L143 852L139 853L136 854L133 856L130 859L127 862L124 865L120 867L116 868L111 869L107 869L103 868L99 866L95 864L91 862L87 859L83 857L79 854L76 851L73 847L71 843L70 838L70 833L71 829L74 824L77 820L80 816L83 813L85 811L86 808L86 804L86 800L85 795L84 790L84 784L85 779L88 774L91 770L95 767L100 766L106 766L111 767L116 769L120 771L124 773L128 774L132 776L136 777L139 779L143 781L146 783L149 786L151 789L153 792L155 796L156 799L158 802L160 806L162 809L166 812L169 816Z'/%3E%3Cpath d='M230 820L235 830L237 841L235 851L231 860L223 868L213 874L202 877L191 879L180 880L171 881L164 883L158 886L153 890L147 895L142 901L135 907L128 913L120 917L111 919L103 919L94 918L85 915L77 912L69 908L61 904L53 899L45 895L38 889L31 882L26 874L22 865L22 856L23 846L27 836L32 828L38 820L44 813L48 807L50 801L50 795L49 787L47 778L45 767L44 756L45 745L48 734L54 726L62 719L71 716L82 715L92 716L102 718L111 722L120 725L128 728L136 730L143 732L151 735L158 738L165 742L172 746L177 752L181 759L185 766L188 772L192 778L196 784L202 790L209 796L216 803L224 811Z'/%3E%3Cpath d='M292 820L296 835L296 851L291 866L281 879L268 889L252 896L235 901L219 903L206 906L194 909L185 913L177 919L170 928L163 937L154 947L144 957L133 964L120 969L107 970L94 970L81 967L68 963L56 958L43 953L31 947L19 941L7 933L-4 924L-14 914L-20 901L-23 887L-22 872L-18 857L-12 843L-4 831L4 820L9 810L13 801L13 791L11 780L7 767L2 752L-1 735L-1 718L2 702L9 688L20 677L33 670L49 667L64 667L80 669L94 673L107 677L120 681L132 684L144 686L155 689L167 692L177 697L187 703L196 711L204 720L210 730L216 739L222 748L229 757L238 765L248 773L260 783L272 793L283 806Z'/%3E%3Cpath d='M355 820L358 841L353 861L343 880L326 895L306 907L285 915L264 921L245 925L230 930L217 936L207 945L199 956L190 970L180 984L167 997L153 1009L137 1017L120 1021L102 1022L85 1020L68 1016L51 1011L34 1005L17 998L0 991L-17 983L-33 973L-46 960L-57 944L-63 926L-65 906L-61 886L-55 867L-46 849L-36 834L-29 820L-25 807L-25 794L-28 780L-35 764L-42 745L-48 723L-51 700L-49 678L-42 658L-30 642L-13 630L7 624L27 621L48 623L68 626L87 630L104 634L120 637L136 640L151 642L167 645L182 650L196 657L209 666L220 677L230 689L239 701L248 713L258 724L269 734L283 744L299 755L316 767L333 783L346 800Z'/%3E%3Cpath d='M418 820L416 846L406 870L388 892L364 909L338 922L313 931L289 938L269 945L254 954L242 965L232 980L222 997L211 1015L198 1034L182 1050L163 1062L142 1070L120 1074L98 1073L76 1070L54 1065L33 1059L11 1053L-10 1046L-32 1037L-53 1026L-72 1012L-87 994L-97 972L-102 948L-101 923L-95 898L-86 875L-76 854L-67 836L-62 820L-62 804L-67 787L-76 767L-87 745L-97 719L-103 691L-104 663L-98 637L-85 615L-67 597L-44 586L-18 581L8 580L34 583L57 586L79 590L100 592L120 594L140 595L159 597L179 601L197 608L214 618L230 630L243 644L256 658L268 672L281 685L296 697L314 708L334 720L356 734L378 751L397 771L411 795Z'/%3E%3Cpath d='M477 820L469 851L451 878L425 902L396 920L365 934L337 945L313 955L294 966L280 980L269 998L259 1019L248 1042L234 1065L217 1086L196 1104L172 1116L147 1123L120 1126L93 1124L67 1120L41 1115L15 1109L-12 1102L-38 1094L-64 1083L-89 1069L-109 1049L-125 1025L-134 998L-136 968L-132 937L-123 909L-113 882L-104 859L-99 839L-99 820L-105 800L-117 778L-131 753L-146 723L-157 691L-162 657L-159 625L-147 596L-127 573L-101 557L-71 547L-40 543L-9 543L20 545L47 548L72 549L96 550L120 550L144 550L167 553L190 558L212 568L232 580L250 596L266 612L282 628L298 642L316 655L338 667L363 680L390 694L418 712L443 733L463 759L475 789Z'/%3E%3Cpath d='M530 820L514 854L487 885L455 910L421 930L388 945L360 959L338 973L322 990L310 1010L300 1035L290 1062L276 1091L259 1118L237 1141L211 1158L182 1170L151 1176L120 1177L89 1175L58 1171L27 1166L-4 1161L-36 1154L-67 1144L-97 1130L-123 1110L-144 1084L-159 1054L-165 1020L-164 984L-157 949L-148 918L-139 889L-133 865L-134 842L-142 820L-156 796L-174 768L-194 736L-210 700L-221 661L-221 623L-212 587L-193 558L-165 535L-132 520L-96 512L-60 509L-25 509L7 509L37 509L65 508L93 506L120 505L148 505L175 509L201 517L226 529L248 545L269 562L289 579L309 595L331 609L356 622L385 634L418 648L452 665L484 688L510 715L528 748L536 784Z'/%3E%3Cpath d='M575 820L550 858L516 890L479 916L442 937L410 955L385 973L367 993L354 1016L344 1044L335 1076L323 1110L306 1142L284 1172L257 1195L225 1212L191 1222L156 1227L120 1227L85 1226L49 1223L13 1219L-23 1214L-60 1206L-95 1193L-128 1174L-155 1148L-176 1116L-187 1078L-191 1037L-187 997L-179 959L-171 926L-166 897L-167 871L-176 846L-193 820L-215 791L-240 756L-263 717L-279 675L-286 631L-280 589L-262 552L-234 523L-199 501L-159 488L-118 481L-78 477L-41 476L-6 474L26 470L58 466L89 462L120 459L151 460L182 466L212 477L239 492L265 510L289 528L313 545L338 560L368 572L401 584L439 597L478 613L517 635L551 663L576 698L590 737L589 779Z'/%3E%3Cpath d='M610 820L577 860L537 894L498 921L462 945L434 966L413 989L400 1016L391 1047L383 1083L373 1122L358 1160L337 1196L309 1226L276 1249L239 1264L200 1273L160 1277L120 1278L80 1278L39 1277L-2 1274L-43 1269L-84 1258L-123 1241L-157 1215L-184 1182L-202 1142L-210 1097L-211 1052L-206 1008L-199 969L-195 935L-197 905L-207 878L-227 850L-254 820L-284 785L-313 744L-337 698L-350 649L-349 601L-335 557L-308 520L-271 492L-228 472L-182 460L-137 452L-95 448L-56 443L-19 437L15 430L50 422L85 416L120 414L155 417L190 426L222 440L252 457L281 475L309 493L339 508L372 520L409 531L452 542L497 556L543 576L584 604L617 639L638 681L644 728L634 775Z'/%3E%3Cpath d='M636 820L596 862L554 897L515 926L484 952L461 979L447 1009L439 1043L433 1083L426 1126L414 1170L395 1212L368 1249L334 1279L295 1301L253 1315L209 1323L164 1328L120 1330L75 1332L30 1333L-17 1331L-63 1323L-108 1309L-148 1285L-182 1252L-207 1210L-222 1162L-228 1112L-227 1063L-223 1018L-220 978L-223 945L-235 915L-257 886L-288 856L-324 820L-360 778L-391 730L-412 677L-418 624L-409 573L-384 529L-347 493L-302 466L-253 447L-203 435L-156 426L-112 418L-72 409L-33 398L4 387L42 378L81 371L120 370L159 376L196 387L232 403L265 421L298 439L332 454L368 465L410 475L457 483L507 495L560 512L609 538L650 573L679 616L692 667L688 720L669 772Z'/%3E%3Cpath d='M653 820L610 863L569 899L534 931L510 962L495 995L488 1032L485 1075L481 1123L472 1172L456 1221L431 1265L398 1302L358 1330L313 1350L266 1364L217 1373L169 1379L120 1385L70 1389L19 1391L-32 1387L-82 1376L-130 1356L-171 1324L-203 1282L-226 1232L-238 1178L-241 1123L-241 1073L-240 1028L-245 990L-259 958L-283 928L-318 897L-359 862L-403 820L-442 771L-471 716L-486 658L-482 601L-462 549L-426 504L-380 470L-328 444L-274 426L-222 412L-174 400L-130 387L-88 373L-48 358L-8 344L34 333L77 327L120 329L162 337L203 351L241 367L279 384L317 398L357 409L402 417L453 423L509 431L568 445L624 467L674 500L712 544L734 597L737 655L722 714L693 770Z'/%3E%3Cpath d='M664 820L621 864L585 902L558 937L543 974L537 1014L536 1060L537 1112L533 1166L521 1221L499 1272L467 1316L427 1352L380 1379L330 1398L279 1412L226 1423L174 1433L120 1441L65 1447L9 1449L-47 1443L-100 1426L-149 1397L-189 1356L-219 1305L-239 1248L-249 1189L-253 1133L-255 1083L-262 1041L-277 1005L-304 974L-342 944L-389 910L-440 869L-488 820L-526 763L-550 702L-554 639L-539 580L-507 528L-461 484L-407 451L-350 426L-294 406L-242 389L-194 372L-149 354L-106 335L-64 316L-19 299L26 289L73 285L120 289L166 300L209 314L251 330L294 343L338 353L387 358L441 361L502 365L566 374L630 392L688 422L736 465L767 518L778 580L770 646L745 710L708 769Z'/%3E%3Cpath d='M672 820L634 865L606 906L590 946L585 989L588 1038L592 1092L593 1151L586 1211L569 1269L540 1321L501 1365L454 1399L402 1425L348 1445L292 1461L236 1476L179 1489L120 1500L60 1507L-1 1506L-61 1494L-116 1469L-165 1431L-203 1380L-231 1321L-248 1258L-257 1197L-264 1142L-274 1096L-291 1057L-320 1025L-361 995L-413 963L-471 924L-528 877L-576 820L-609 756L-623 689L-615 623L-587 562L-544 511L-489 468L-429 435L-370 409L-313 387L-262 365L-215 342L-170 318L-125 294L-79 272L-31 256L19 247L70 246L120 252L169 264L216 277L262 289L310 297L363 300L421 299L485 299L554 302L625 315L692 340L749 380L790 433L811 498L811 568L792 640L758 707L716 768Z'/%3E%3Cpath d='M1550 130L1547 134L1545 138L1543 142L1542 145L1541 149L1539 153L1538 156L1536 160L1533 163L1530 166L1526 168L1523 170L1519 172L1516 174L1512 176L1509 179L1505 182L1500 185L1495 187L1490 189L1484 189L1479 188L1475 184L1471 180L1469 175L1467 169L1467 163L1467 158L1467 153L1467 149L1465 146L1463 143L1460 141L1457 138L1453 134L1450 130L1448 125L1447 121L1447 116L1448 111L1450 107L1453 103L1456 99L1459 96L1462 92L1466 89L1469 86L1473 83L1477 81L1482 80L1486 79L1491 80L1496 82L1500 85L1504 88L1507 90L1510 92L1513 94L1517 94L1521 93L1526 93L1532 92L1538 92L1544 93L1549 96L1553 99L1556 104L1557 109L1557 115L1555 120L1553 125Z'/%3E%3Cpath d='M1596 130L1592 138L1588 146L1586 153L1584 161L1582 168L1580 176L1576 183L1571 190L1566 196L1559 201L1553 205L1546 209L1539 214L1532 219L1525 225L1518 232L1509 238L1500 244L1490 248L1479 250L1468 248L1459 243L1451 236L1445 225L1441 214L1439 202L1438 192L1438 182L1437 174L1434 168L1429 163L1423 158L1416 153L1408 146L1401 139L1396 130L1392 121L1392 111L1393 101L1396 92L1401 84L1406 76L1412 69L1418 61L1424 54L1431 48L1438 41L1446 36L1455 33L1464 31L1474 32L1483 35L1492 39L1500 44L1507 49L1514 53L1520 55L1527 56L1535 54L1545 52L1556 50L1568 49L1580 50L1591 54L1600 60L1607 68L1611 78L1611 90L1609 101L1605 111L1601 121Z'/%3E%3Cpath d='M1639 130L1634 142L1632 153L1629 165L1627 176L1625 188L1620 199L1614 210L1607 220L1598 228L1589 236L1579 243L1569 250L1560 259L1550 268L1540 278L1528 289L1515 299L1500 307L1484 311L1468 311L1453 306L1440 295L1429 282L1422 265L1417 248L1415 231L1413 217L1410 205L1406 196L1399 188L1390 181L1379 174L1367 166L1355 156L1345 144L1339 130L1336 116L1336 101L1340 87L1345 74L1353 61L1361 49L1369 38L1377 27L1386 16L1396 6L1407 -3L1419 -10L1433 -13L1448 -14L1462 -11L1476 -6L1489 0L1500 7L1510 12L1520 15L1531 16L1542 14L1556 10L1572 5L1590 2L1608 2L1625 5L1640 12L1652 24L1659 38L1662 54L1661 71L1657 88L1651 103L1644 117Z'/%3E%3Cpath d='M1680 130L1677 146L1675 161L1674 177L1672 192L1668 208L1661 223L1653 237L1642 249L1630 260L1618 271L1606 282L1594 293L1582 306L1569 321L1555 336L1539 351L1520 363L1500 371L1479 374L1458 369L1439 358L1423 342L1411 321L1403 299L1397 277L1393 257L1389 241L1383 228L1374 218L1361 210L1346 202L1329 192L1313 180L1298 166L1287 149L1280 130L1279 111L1281 91L1287 73L1296 56L1305 39L1315 23L1325 8L1336 -8L1348 -22L1361 -35L1377 -46L1394 -53L1413 -56L1433 -55L1452 -50L1469 -43L1486 -35L1500 -29L1514 -25L1527 -25L1542 -28L1560 -34L1580 -42L1603 -48L1627 -51L1650 -49L1672 -42L1689 -29L1702 -11L1708 10L1709 33L1705 55L1699 77L1692 96L1685 114Z'/%3E%3Cpath d='M1722 130L1721 149L1721 169L1720 189L1717 209L1711 228L1702 247L1691 263L1677 279L1663 293L1649 307L1635 322L1621 339L1606 358L1590 378L1572 398L1550 416L1526 429L1500 435L1473 433L1448 423L1426 405L1409 381L1396 354L1386 327L1379 302L1373 281L1365 265L1353 253L1338 244L1318 235L1297 225L1275 212L1254 196L1238 176L1227 154L1222 130L1223 106L1228 82L1237 59L1247 38L1258 17L1269 -3L1281 -23L1294 -43L1309 -61L1327 -76L1348 -87L1371 -94L1395 -95L1419 -91L1443 -85L1464 -76L1483 -69L1500 -65L1517 -65L1535 -70L1556 -78L1580 -89L1607 -99L1636 -106L1666 -107L1694 -102L1718 -88L1736 -68L1747 -43L1751 -15L1750 13L1744 41L1737 66L1731 89L1725 110Z'/%3E%3Cpath d='M1766 130L1767 153L1768 177L1766 201L1762 225L1754 248L1742 270L1728 290L1712 308L1696 326L1681 345L1666 366L1650 390L1633 415L1613 441L1590 464L1562 483L1532 494L1500 496L1469 487L1440 469L1416 443L1397 413L1383 381L1372 351L1363 326L1352 306L1338 292L1319 282L1296 273L1270 263L1242 250L1216 233L1194 212L1177 187L1168 159L1166 130L1169 101L1177 73L1187 46L1198 20L1210 -5L1223 -30L1236 -55L1253 -78L1272 -98L1295 -114L1321 -125L1350 -130L1379 -129L1408 -123L1434 -115L1458 -108L1480 -103L1500 -104L1521 -110L1544 -122L1571 -136L1602 -151L1637 -163L1672 -168L1707 -166L1738 -153L1762 -132L1779 -104L1788 -72L1789 -37L1786 -3L1780 28L1773 57L1768 83L1766 107Z'/%3E%3Cpath d='M1811 130L1815 158L1816 186L1814 214L1807 242L1796 268L1782 293L1765 316L1748 338L1731 361L1715 387L1699 415L1682 445L1661 476L1637 506L1608 531L1574 549L1537 556L1500 551L1465 534L1434 507L1408 474L1388 438L1372 404L1359 374L1345 351L1329 334L1307 323L1280 314L1249 306L1216 294L1183 278L1155 256L1132 229L1118 197L1111 164L1111 130L1117 97L1127 64L1138 33L1149 2L1162 -28L1175 -57L1192 -86L1212 -112L1237 -133L1265 -150L1298 -159L1332 -161L1366 -158L1398 -152L1426 -145L1452 -140L1476 -142L1500 -149L1526 -164L1555 -182L1589 -202L1627 -220L1668 -231L1709 -232L1747 -223L1779 -202L1802 -172L1817 -136L1823 -96L1822 -56L1818 -18L1812 16L1808 47L1807 76L1808 103Z'/%3E%3Cpath d='M1860 130L1864 162L1865 194L1861 227L1851 258L1838 287L1821 315L1804 343L1786 370L1770 400L1754 432L1736 468L1716 505L1692 541L1661 574L1625 598L1585 611L1542 611L1500 597L1461 571L1428 536L1402 497L1380 459L1362 425L1345 398L1325 379L1301 367L1271 359L1235 352L1197 342L1158 328L1122 306L1093 278L1072 245L1060 208L1056 169L1060 130L1067 92L1077 55L1088 20L1100 -16L1113 -51L1128 -85L1148 -116L1173 -144L1204 -166L1239 -181L1278 -188L1316 -188L1354 -184L1388 -178L1418 -175L1446 -177L1472 -186L1500 -203L1531 -226L1567 -252L1609 -275L1654 -293L1701 -300L1745 -295L1784 -276L1815 -246L1836 -206L1848 -162L1852 -116L1851 -72L1847 -32L1845 5L1845 38L1848 69L1853 99Z'/%3E%3Cpath d='M1910 130L1914 166L1913 203L1907 239L1895 274L1879 307L1861 339L1844 371L1828 405L1812 442L1796 482L1777 525L1753 568L1723 608L1686 640L1642 660L1595 666L1546 657L1500 633L1459 598L1425 558L1397 516L1373 478L1352 448L1329 427L1301 414L1268 406L1229 401L1185 394L1140 382L1097 363L1060 335L1032 300L1014 260L1005 217L1005 173L1010 130L1018 88L1027 47L1037 6L1049 -34L1063 -74L1082 -111L1107 -145L1138 -174L1175 -195L1217 -207L1261 -212L1303 -211L1343 -208L1378 -206L1409 -209L1438 -220L1468 -240L1500 -267L1537 -298L1581 -329L1630 -353L1681 -368L1732 -368L1779 -353L1818 -324L1847 -283L1865 -235L1874 -184L1877 -134L1877 -87L1876 -45L1878 -8L1883 27L1892 61L1901 95Z'/%3E%3Cpath d='M1961 130L1964 171L1961 211L1952 251L1938 289L1921 326L1904 363L1888 402L1873 443L1859 489L1842 537L1820 587L1791 634L1754 674L1708 703L1657 716L1603 712L1549 693L1500 659L1457 618L1422 574L1392 532L1366 499L1339 475L1309 461L1272 455L1229 453L1181 449L1130 441L1080 424L1036 398L1000 363L975 321L960 275L954 226L955 178L961 130L968 83L976 38L986 -8L998 -53L1015 -96L1038 -137L1069 -172L1107 -200L1151 -219L1199 -229L1246 -232L1291 -232L1331 -232L1366 -237L1398 -250L1429 -272L1462 -304L1500 -341L1544 -378L1595 -411L1651 -433L1708 -441L1762 -431L1809 -405L1846 -364L1872 -313L1888 -258L1896 -202L1899 -150L1902 -102L1906 -59L1914 -21L1926 16L1939 53L1952 90Z'/%3E%3Cpath d='M2012 130L2013 175L2007 219L1996 263L1981 305L1965 347L1950 390L1937 436L1924 486L1910 540L1891 596L1864 650L1828 699L1783 736L1729 758L1669 762L1609 748L1551 717L1500 677L1456 631L1419 587L1387 551L1356 525L1323 510L1284 505L1237 505L1185 505L1129 501L1072 489L1020 466L976 432L943 390L921 341L909 288L906 235L907 182L912 130L917 79L924 28L933 -22L947 -71L968 -118L998 -160L1036 -195L1082 -221L1132 -238L1184 -247L1233 -251L1278 -254L1318 -261L1352 -276L1385 -301L1418 -336L1456 -378L1500 -423L1552 -465L1610 -496L1672 -512L1733 -509L1788 -487L1834 -448L1868 -396L1892 -337L1906 -276L1915 -218L1921 -165L1929 -118L1940 -75L1954 -35L1972 4L1989 44L2003 86Z'/%3E%3Cpath d='M2062 130L2061 179L2053 227L2040 275L2026 322L2013 369L2002 420L1991 474L1980 533L1965 595L1942 657L1909 714L1864 760L1808 792L1745 804L1679 797L1613 771L1553 732L1500 687L1455 641L1417 602L1381 574L1344 559L1302 554L1253 557L1197 562L1136 564L1073 557L1014 538L961 507L920 465L890 415L871 359L862 301L859 243L860 186L862 130L865 74L871 19L881 -36L899 -89L925 -138L962 -180L1008 -214L1061 -238L1116 -254L1171 -262L1220 -269L1264 -279L1301 -296L1335 -324L1368 -363L1405 -411L1448 -463L1500 -513L1560 -554L1625 -579L1692 -585L1754 -569L1809 -533L1853 -482L1886 -421L1907 -355L1922 -292L1933 -233L1944 -181L1959 -135L1977 -93L1999 -52L2021 -10L2041 35L2055 81Z'/%3E%3C/svg%3E"), radial-gradient(ellipse 75% 80% at 50% 40%, var(--centro) 0%, transparent 55%, var(--cantos) 100%); background-size: 22px 22px, cover, 100% 100%;
+    background-attachment: fixed;
+  }
+  a { color: inherit; text-decoration: none; }
+  .pagina { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  aside { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 24px 6px 24px 0; text-align: center; }
+  .foto { width: 88px; height: 88px; object-fit: cover; border-radius: 50%; border: 2px solid var(--borda); box-shadow: 3px 3px 0 var(--borda); }
+  h1 { margin-top: 10px; font-size: 23px; line-height: 1.2; letter-spacing: -.5px; }
+  .cargo { margin: 4px 0 8px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--titulo); }
+  .bio { color: var(--suave); font-size: 13px; }
+  nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+  .caixa, nav a, .jogo, #tema, .botao { border: 2px solid var(--borda); box-shadow: 3px 3px 0 var(--borda); border-radius: 10px; }
+  nav a { padding: 6px 4px; background: var(--card); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  nav a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  nav a:hover, .botao:hover, #tema:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--borda); }
+  .acoes { display: flex; gap: 8px; justify-content: center; }
+  .botao { display: inline-block; padding: 7px 14px; background: var(--destaque); color: #fff; font-weight: 700; font-size: 13px; }
+  #tema { width: 36px; background: var(--card); color: var(--texto); cursor: pointer; font-size: 15px; }
+  main { padding: 24px 0 32px; }
+  .curso { display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden; background: var(--card); border-color: var(--destaque); box-shadow: 4px 4px 0 var(--destaque); border-radius: 14px; }
+  .curso img { display: block; width: 100%; height: 100%; object-fit: cover; background: #1a1d21; }
+  .curso > div { align-self: center; padding: 16px 18px; }
+  .selo { display: inline-block; padding: 2px 8px; background: var(--destaque); color: #fff; border-radius: 5px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .curso h2 { margin: 8px 0 4px; font-size: 20px; line-height: 1.2; }
+  .curso p { margin-bottom: 12px; color: var(--suave); font-size: 13px; }
+  h3.secao { margin: 24px 0 10px; font-size: 17px; }
+  .jogos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .jogo { background: var(--card); overflow: hidden; }
+  .jogo img { display: block; width: 100%; height: 108px; object-fit: cover; }
+  .jogo > div { padding: 9px 11px 11px; }
+  .jogo h4 { font-size: 14px; line-height: 1.3; }
+  .jogo p { margin: 3px 0 8px; font-size: 11.5px; line-height: 1.4; color: var(--suave); }
+  .jogo:first-child { grid-column: span 2; }
+  .jogo:first-child img { object-position: center 10%; }
+  .lojas { display: flex; flex-wrap: wrap; gap: 4px; }
+  .lojas a { padding: 2px 7px; background: var(--destaque); color: #fff; border-radius: 5px; font-size: 11px; font-weight: 700; }
+  .texto { padding: 14px 16px; background: var(--card); }
+  .texto p { color: var(--suave); font-size: 13px; }
+  .texto p + p { margin-top: 8px; }
+  .itens { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .item { padding: 12px 14px; background: var(--card); }
+  .item h4 { margin: 6px 0 2px; font-size: 14px; }
+  .item p { color: var(--suave); font-size: 12.5px; }
+  footer { margin-top: 24px; font-size: 12px; color: var(--suave); text-align: center; }
+  @media (max-width: 720px) {
+    .pagina { grid-template-columns: 1fr; gap: 0; padding: 0 16px; }
+    aside { position: static; max-height: none; padding: 20px 0 0; }
+    nav { grid-template-columns: repeat(3, 1fr); }
+    nav a:last-child:nth-child(odd) { grid-column: auto; }
+    .curso, .itens { grid-template-columns: 1fr; }
+    .curso img { height: auto; }
+    .jogo:first-child { grid-column: auto; }
+  }
+
+  /* ===== Tema 3D ===== */
+  :root { --lado: #08070c; --lado-destaque: #9c2f33; }
+  [data-tema="claro"] { --lado: #161b28; }
+  /* blocos com relevo suave */
+  .caixa, .jogo { border: 1px solid #ffffff14; border-radius: 8px; box-shadow: 0 3px 0 #0000004d, 0 8px 18px #00000033; }
+  .curso.caixa { border: 2px solid var(--destaque); border-radius: 10px; box-shadow: 0 4px 0 var(--lado-destaque), 0 12px 28px #ff5d5d33; }
+  [data-tema="claro"] .caixa:not(.curso), [data-tema="claro"] .jogo { border-color: #161b2822; box-shadow: 0 3px 0 #161b281f, 0 8px 18px #161b2814; }
+  .jogo, .curso { transition: transform .15s ease-out; will-change: transform; }
+  /* botões que afundam ao clicar */
+  nav a, .botao, #tema { border-radius: 5px; box-shadow: 0 4px 0 var(--lado), 0 7px 10px #0005; transition: transform .08s, box-shadow .08s; }
+  .botao { box-shadow: 0 4px 0 var(--lado-destaque), 0 7px 10px #0005; }
+  nav a:hover, #tema:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--lado), 0 10px 12px #0005; }
+  .botao:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--lado-destaque), 0 10px 12px #0005; }
+  nav a:active, #tema:active, .botao:active { transform: translateY(4px); box-shadow: 0 0 0 var(--lado); }
+  nav { row-gap: 11px; }
+  .jogos, .itens { gap: 18px; }
+  .lojas a, .selo { border-radius: 3px; box-shadow: 0 2px 0 var(--lado-destaque); }
+  .foto { border-radius: 10px; transform: perspective(300px) rotateY(-12deg) rotateX(6deg); box-shadow: 3px 3px 0 var(--lado-destaque), 6px 6px 0 var(--lado-destaque), 10px 12px 16px #0007; }
+  h1 { text-shadow: 1px 1px 0 var(--destaque), 2px 2px 0 var(--lado-destaque), 3px 3px 0 var(--lado-destaque); }
+
+  /* ícones das redes */
+  nav { grid-template-columns: repeat(3, 42px); justify-content: center; gap: 12px 10px; }
+  nav a, nav a:last-child:nth-child(odd) { grid-column: auto; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; }
+  nav svg { width: 21px; height: 21px; }
+  nav a:hover { color: var(--titulo); }
+  @media (max-width: 720px) {
+    nav { display: flex; flex-wrap: wrap; gap: 12px 6px; }
+    .jogo img { height: 180px; }
+  }
+
+  /* Heart em destaque, os outros seis jogos em 3 x 2 */
+  .jogos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .jogos .jogo:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; border: 2px solid var(--destaque); border-radius: 10px; box-shadow: 0 4px 0 var(--lado-destaque), 0 12px 28px #ff5d5d33; }
+  .jogos .jogo:first-child img { height: 100%; min-height: 180px; max-height: 210px; object-position: center 12%; }
+  .jogos .jogo:first-child > div { align-self: center; padding: 16px 18px; }
+  .jogos .jogo:first-child h4 { font-size: 20px; line-height: 1.2; }
+  .jogos .jogo:first-child p { font-size: 13px; margin: 6px 0 12px; }
+  @media (max-width: 720px) {
+    .jogos { grid-template-columns: minmax(0, 1fr); }
+    .jogos .jogo:first-child { grid-template-columns: minmax(0, 1fr); }
+    .jogos .jogo:first-child img { min-height: 0; height: 200px; }
+  }
+
+  /* ícones das lojas */
+  .lojas { gap: 6px; }
+  .lojas a { display: grid; place-items: center; width: 27px; height: 27px; padding: 0; border-radius: 5px; }
+  .lojas a:hover { transform: translateY(-2px); }
+  .lojas svg { width: 17px; height: 17px; }
+  .jogo:not(:first-child) .lojas { gap: 4px; }
+  .jogo:not(:first-child) .lojas a { width: 24px; }
+  .jogos .jogo:first-child .lojas a { width: 34px; height: 34px; }
+  .jogos .jogo:first-child .lojas svg { width: 22px; height: 22px; }
+
+  /* ícones das plataformas sempre no rodapé do card */
+  .jogo { display: flex; flex-direction: column; }
+  .jogo img { flex-shrink: 0; }
+  .jogo > div { flex: 1; display: flex; flex-direction: column; }
+  .jogo .lojas { margin-top: auto; }
+  .jogos .jogo:first-child > div { align-self: stretch; }
+
+  .jogo p span { display: block; }
+  .jogo p b { color: var(--texto); font-weight: 700; }
+
+  .botao, .lojas a, .selo, .lojas a:hover { color: #1b1828; }
+
+  :root { --ponto-bolinha: #ffffff1f; }
+  [data-tema="claro"] { --ponto-bolinha: #00000026; }
+
+  /* centro mais claro, cantos mais escuros */
+  :root { --centro: #302a46; --cantos: #0c0a13; }
+  [data-tema="claro"] { --centro: #ffffff; --cantos: #d9cfc2; }
+  body { background-attachment: fixed; }
+  /* nome sem o relevo, com a fonte do exemplo */
+  h1 { font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -.3px; text-shadow: none; }
+
+  /* GOG ocupa quase o botão todo para as letras ficarem legíveis */
+  .jogo .lojas a[title="GOG"] svg { width: 20px; height: 20px; }
+  .jogos .jogo:first-child .lojas a[title="GOG"] svg { width: 27px; height: 27px; }
+
+  /* destaque da BaltaRed */
+  .balta.caixa { padding: 16px; background: var(--card); border: 2px solid var(--destaque); text-align: center; }
+  .balta-logo { display: block; padding: 4px; background: #1d1e21; border-radius: 8px; }
+  .balta-logo img { display: block; width: 320px; max-width: 100%; height: auto; margin: 0 auto; }
+  .balta p { margin: 12px 0 14px; color: var(--suave); font-size: 13px; }
+  .balta-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .balta-links .botao { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px; }
+  .balta-links svg { width: 18px; height: 18px; flex-shrink: 0; }
+  @media (max-width: 720px) { .balta-links { grid-template-columns: 1fr; } }
+
+  /* Sobre mim na coluna da esquerda, um pouco mais larga */
+  .pagina { max-width: 1060px; grid-template-columns: 300px minmax(0, 1fr); gap: 36px; }
+  .sobre-titulo, aside .texto { text-align: left; }
+  @media (min-width: 721px) and (max-width: 960px) { .pagina { grid-template-columns: 240px minmax(0, 1fr); gap: 24px; } }
+  @media (max-width: 720px) { .pagina { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+  /* redes em uma fileira só, com botões menores */
+  nav { display: flex; flex-wrap: nowrap; justify-content: center; gap: 10px; margin-top: 12px; }
+  nav a, nav a:last-child:nth-child(odd) { width: 34px; height: 34px; }
+  nav svg { width: 17px; height: 17px; }
+  .balta-links { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 720px) { .balta-links { grid-template-columns: 1fr 1fr; } }
+
+  /* os três destaques iguais: mesma espessura dos outros jogos, só a cor muda */
+  .pagina main .curso.caixa, .pagina main .balta.caixa, .pagina main .jogos .jogo:first-child {
+    background: var(--card); border: 2px solid var(--destaque); border-radius: 8px;
+    box-shadow: 0 3px 0 #0000004d, 0 8px 18px #00000033;
+  }
+
+  /* espaço entre os blocos, agora sem títulos */
+  .pagina main .balta, .pagina main .jogos { margin-top: 18px; }
+  /* botões das lojas sempre em uma fileira: encolhem se faltar espaço */
+  .pagina .jogos .lojas { flex-wrap: nowrap; }
+  .pagina .jogos .jogo:not(:first-child) .lojas { gap: 3px; }
+  .pagina .jogos .jogo:not(:first-child) .lojas a { flex: 0 1 24px; min-width: 0; }
+  .pagina .jogos .jogo:not(:first-child) .lojas svg { max-width: 85%; }
+
+  /* botões sem contorno */
+  nav a, .botao, #tema, .lojas a { border: 0; }
+
+  /* foto maior */
+  aside .foto { width: 130px; height: 130px; }
+
+  /* curso e BaltaRed lado a lado */
+  .topo { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+  .pagina main .topo > section { margin: 0; }
+  .pagina main .topo .curso.caixa { display: flex; flex-direction: column; }
+  .pagina main .topo .curso img { width: 100%; height: 150px; object-fit: cover; }
+  .pagina main .topo .balta.caixa { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; }
+  .balta-icone img { display: block; width: 84px; height: 84px; padding: 4px; background: #1d1e21; border-radius: 12px; }
+  .balta h2 { margin-top: 8px; font-size: 18px; }
+  .pagina .balta p { margin: 4px 0 14px; }
+  .pagina .balta .balta-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; width: 100%; }
+  .pagina .balta .balta-links .botao { flex-direction: column; gap: 4px; padding: 8px 2px; font-size: 12px; }
+  @media (max-width: 720px) { .topo { grid-template-columns: minmax(0, 1fr); } }
+
+  /* curso e BaltaRed numa caixa só, na cor do fundo da logo do curso */
+  .pagina main section.curso.caixa { background: #181c1f; color: #fff1de; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; }
+  .pagina main section.curso > img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+  .pagina main section.curso > div { padding: 10px 14px; text-align: left; }
+  .pagina main section.curso h2 { margin: 4px 0 2px; font-size: 17px; color: #fff1de; }
+  .pagina main section.curso p { margin: 0 0 8px; font-size: 12px; line-height: 1.35; color: #b9b0cc; }
+  .pagina main section.curso .botao { display: inline-flex; align-items: center; gap: 4px; margin: 0; padding: 4px 9px; font-size: 11px; box-shadow: 0 3px 0 var(--lado-destaque); }
+  @media (min-width: 721px) { .pagina main section.curso.caixa { min-height: 214px; } }
+  .estudio { display: flex; align-items: center; gap: 7px; margin-top: 11px; padding-top: 8px; border-top: 1px solid #ffffff1f; }
+  .pagina main section.curso .estudio img { display: block; width: 30px; height: 30px; min-height: 0; }
+  .estudio > span { font-size: 10px; line-height: 1.25; color: #b9b0cc; margin-right: auto; }
+  .estudio > span b { display: block; font-size: 12px; color: #fff1de; }
+  .estudio-links { display: flex; gap: 5px; }
+  .pagina main section.curso .estudio .botao { padding: 4px 6px; font-size: 10px; }
+  .estudio .botao svg { width: 12px; height: 12px; flex-shrink: 0; }
+  @media (max-width: 720px) {
+    .pagina main section.curso.caixa { grid-template-columns: minmax(0, 1fr); }
+    .pagina main section.curso > img { height: auto; }
+  }
+
+  /* botões da BaltaRed só com ícones */
+  .pagina main section.curso .estudio .botao { width: 28px; height: 28px; padding: 0; justify-content: center; }
+  .pagina main section.curso .estudio .botao svg { width: 15px; height: 15px; }
+
+  .estudio > span b { font-size: 13px; }
+  .pagina main section.curso .estudio { margin-top: 8px; padding-top: 6px; }
+  .pagina main section.curso p.estudio-sobre { margin: 6px 0 0; font-size: 11px; }
+
+  /* caixa do Heart na mesma cor azul da capa */
+  .pagina main .jogos .jogo:first-child { background: #151e8a; color: #fff; }
+  .pagina main .jogos .jogo:first-child h2, .pagina main .jogos .jogo:first-child h3, .pagina main .jogos .jogo:first-child b { color: #fff; }
+  .pagina main .jogos .jogo:first-child p, .pagina main .jogos .jogo:first-child p span { color: #d3d7ff; }
+
+  /* nomes das empresas são links, em azul suave */
+  .pagina main .jogos .jogo a.empresa { color: #8cc8ff; text-decoration: none; }
+  .pagina main .jogos .jogo a.empresa:hover { text-decoration: underline; }
+  [data-tema="claro"] .pagina main .jogos .jogo:not(:first-child) a.empresa { color: #1668c4; }
+  /* nome da empresa sempre na mesma linha do rótulo: o texto encolhe se o card for estreito */
+  .pagina main .jogos .jogo:not(:first-child) > div { container-type: inline-size; }
+  .pagina main .jogos .jogo:not(:first-child) p span { white-space: nowrap; font-size: min(11px, 5.8cqw); }
+  /* em telas médias, dois jogos por fileira para o texto não ficar miúdo */
+  @media (min-width: 721px) and (max-width: 960px) { .pagina main .jogos { grid-template-columns: 1fr 1fr; } }
+
+  /* cargo com a mesma fonte do nome */
+  aside .cargo { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .2px; text-transform: none; margin-top: 2px; }
+  /* idioma e tema no canto superior esquerdo */
+  .controles { position: absolute; top: 14px; left: 14px; display: flex; align-items: center; gap: 8px; z-index: 10; }
+  .idioma { display: flex; gap: 2px; padding: 3px; background: var(--card); border-radius: 7px; box-shadow: 0 3px 0 var(--lado); }
+  .idioma button { height: 28px; padding: 0 9px; border: 0; border-radius: 5px; background: transparent; color: var(--texto); font: 700 12px system-ui, sans-serif; cursor: pointer; }
+  .idioma button[aria-pressed="true"] { background: var(--destaque); color: #1b1828; }
+  .controles #tema { width: 34px; height: 34px; padding: 0; cursor: pointer; }
+  @media (max-width: 1180px) { body { padding-top: 64px; } }
+</style>
+</head>
+<body>
+<div class="controles">
+  <div class="idioma" role="group" aria-label="Idioma / Language">
+    <button type="button" data-idioma="pt" aria-pressed="true">PT</button>
+    <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+  </div>
+  <button id="tema" aria-label="Trocar tema">◐</button>
+</div>
+<div class="pagina">
+  <aside>
+    <img class="foto" src="assets/foto.jpg" alt="Foto de Samuel Sátiro">
+    <h1>Samuel Sátiro</h1>
+    <div class="cargo">Desenvolvedor Unity Sênior</div>
+    <nav>
+      <a href="https://github.com/SamuelSatiroDev" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/samuel-s%C3%A1tiro" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h4v12H3zM5 2.8a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM9.5 9h3.8v1.7c.6-1 2-2 3.9-2 3.9 0 4.3 2.5 4.3 5.8V21h-4v-5.700c0-1.400 0-3.100-1.900-3.100s-2.100 1.500-2.100 3V21h-4z"/></svg></a>
+      <a href="https://instagram.com/_samuel_satiro" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+      <a href="mailto:samuelsatirocontato@gmail.com" title="E-mail" aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></svg></a>
+    </nav>
+    <div class="acoes">
+      <a class="botao" href="assets/curriculo-samuel-satiro.pdf">Baixar currículo</a>
+      
+    </div>
+    <h3 class="secao sobre-titulo">Sobre mim</h3>
+    <section class="texto caixa">
+      <p>Integro APIs como PlayFab, Steam e Epic Store, e já trabalhei em projetos Web3/Blockchain. Tenho domínio de controle de versão com Unity Version Control (PlasticSCM), GitHub e GitLab.</p>
+      <p>Desenvolvo sistemas 2D e 3D, com foco em configurar e otimizar URP e HDRP. Trabalho com Scrum e crio ferramentas e automações para aumentar a produtividade do time.</p>
+    </section>
+  </aside>
+
+  <main>
+    <section class="curso caixa">
+      <img src="assets/curso.png" alt="Do Zero ao Indie">
+      <div>
+        <h2>Programação Modular</h2>
+        <p>Do Zero ao Indie: aprenda um jeito de criar e reaproveitar códigos.</p>
+        <a class="botao" href="https://hotmart.com/pt-br/marketplace/produtos/do-zero-ao-indie/B106772427D">Quero conhecer o curso</a>
+        <div class="estudio">
+          <a href="https://www.baltared.com/"><img src="assets/baltared-icone.png" alt=""></a>
+          <span><b>BaltaRed</b></span>
+          <div class="estudio-links">
+            <a class="botao" href="https://www.baltared.com/" title="Site" aria-label="Site da BaltaRed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></a>
+            <a class="botao" href="https://discord.gg/XNYdCYWVTH" title="Discord" aria-label="Discord da BaltaRed"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.197.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.020 15.330c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.210 0 2.176 1.096 2.157 2.420 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.210 0 2.176 1.096 2.157 2.420 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+            <a class="botao" href="https://store.steampowered.com/search/?developer=BaltaRed" title="Steam" aria-label="Steam da BaltaRed"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zM18.955 8.907c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zM13.682 8.902c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></a>
+          </div>
+        </div>
+        <p class="estudio-sobre">Jogos próprios e co-desenvolvimento desde 2021.</p>
+      </div>
+    </section>
+
+  <section class="jogos">
+    <div class="jogo">
+      <img src="assets/heart.png" alt="Heart: Future Whispers" loading="lazy">
+      <div>
+        <h4>Heart: Future Whispers</h4>
+        <p><span>Desenvolvedor Unity Sênior</span><span><b>Estúdio:</b> <a class="empresa" href="https://www.baltared.com/">BaltaRed Studio</a></span><span><b>Publicadora:</b> <a class="empresa" href="https://nuntiusgames.com/">Nuntius Games</a></span></p>
+        <div class="lojas"><a href="https://store.steampowered.com/app/3441350/Heart_Future_Whispers/" title="Steam" aria-label="Steam"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zM18.955 8.907c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zM13.682 8.902c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></a><a href="https://www.gog.com/en/game/heart_future_whispers" title="GOG" aria-label="GOG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H3Q2 3 2 4V6.500Q2 7.500 3 7.500H7M7 3V10Q7 11 6 11H2.5M10.5 3H13.5Q14.5 3 14.5 4V6.5Q14.5 7.5 13.5 7.5H10.5Q9.5 7.5 9.5 6.5V4Q9.5 3 10.5 3ZM22 3H18Q17 3 17 4V6.500Q17 7.500 18 7.500H22M22 3V10Q22 11 21 11H17.5M7 15H3Q2 15 2 16V19.500Q2 20.500 3 20.500H7M10.5 15H13.5Q14.5 15 14.5 16V19.5Q14.5 20.5 13.5 20.5H10.5Q9.5 20.5 9.5 19.5V16Q9.5 15 10.5 15ZM16.500 20.500V16Q16.500 15 17.500 15H21Q22 15 22 16V20.500M19.250 15V20.500"/></svg></a><a href="https://www.nuuvem.com/br-pt/item/heart-future-whispers" title="Nuuvem" aria-label="Nuuvem"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.500 20a6 6 0 0 1-.900-11.930A7.500 7.500 0 0 1 19.900 9.600 5.250 5.250 0 0 1 18.500 20z"/></svg></a></div>
+      </div>
+    </div>
+    <div class="jogo">
+      <img src="assets/hamster.jpg" alt="Hamster on Rails" loading="lazy">
+      <div>
+        <h4>Hamster on Rails</h4>
+        <p><span>Desenvolvedor Unity</span><span><b>Estúdio:</b> <a class="empresa" href="https://virtualarts.com.br/">Virtual Arts Studio</a></span><span><b>Publicadora:</b> <a class="empresa" href="https://www.linkedin.com/company/dx-gameworks">DX Gameworks</a></span></p>
+        <div class="lojas"><a href="https://store.steampowered.com/app/1722660/Hamster_on_Rails/" title="Steam" aria-label="Steam"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zM18.955 8.907c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zM13.682 8.902c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></a><a href="https://store.epicgames.com/pt-BR/p/hamster-on-rails-34148e" title="Epic" aria-label="Epic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.500 0h15A2 2 0 0 1 21.500 2v17L12 24l-9.500-5V2a2 2 0 0 1 2-2z"/><text x="12" y="11" font-size="7.800" font-family="Arial Black, Arial, sans-serif" font-weight="900" text-anchor="middle" style="fill:var(--destaque)">EPIC</text><text x="12" y="17" font-size="4.600" font-family="Arial Black, Arial, sans-serif" font-weight="900" text-anchor="middle" style="fill:var(--destaque)">GAMES</text></svg></a><a href="https://www.gog.com/en/game/hamster_on_rails" title="GOG" aria-label="GOG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H3Q2 3 2 4V6.500Q2 7.500 3 7.500H7M7 3V10Q7 11 6 11H2.5M10.5 3H13.5Q14.5 3 14.5 4V6.5Q14.5 7.5 13.5 7.5H10.5Q9.5 7.5 9.5 6.5V4Q9.5 3 10.5 3ZM22 3H18Q17 3 17 4V6.500Q17 7.500 18 7.500H22M22 3V10Q22 11 21 11H17.5M7 15H3Q2 15 2 16V19.500Q2 20.500 3 20.500H7M10.5 15H13.5Q14.5 15 14.5 16V19.5Q14.5 20.5 13.5 20.5H10.5Q9.5 20.5 9.5 19.5V16Q9.5 15 10.5 15ZM16.500 20.500V16Q16.500 15 17.500 15H21Q22 15 22 16V20.500M19.250 15V20.500"/></svg></a><a href="https://www.xbox.com/pt-BR/games/store/hamster-on-rails/9PMM5C96NLJH" title="Xbox" aria-label="Xbox"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.102 21.033C6.211 22.881 8.977 24 12 24c3.026 0 5.789-1.119 7.902-2.967 1.877-1.912-4.316-8.709-7.902-11.417-3.582 2.708-9.779 9.505-7.898 11.417zm11.16-14.406c2.5 2.961 7.484 10.313 6.076 12.912C23.002 17.48 24 14.861 24 12.004c0-3.34-1.365-6.362-3.57-8.536 0 0-.027-.022-.082-.042-.063-.022-.152-.045-.281-.045-.592 0-1.985.434-4.805 3.246zM3.654 3.426c-.057.02-.082.041-.086.042C1.365 5.642 0 8.664 0 12.004c0 2.854.998 5.473 2.661 7.533-1.401-2.605 3.579-9.951 6.08-12.91-2.82-2.813-4.216-3.245-4.806-3.245-.131 0-.223.021-.281.046zM12 3.551S9.055 1.828 6.755 1.746c-.903-.033-1.454.295-1.521.339C7.379.646 9.659 0 11.984 0H12c2.334 0 4.605.646 6.766 2.085-.068-.046-.615-.372-1.52-.339C14.946 1.828 12 3.545 12 3.545z"/></svg></a><a href="https://store.playstation.com/pt-br/product/UP7249-CUSA40558_00-0692011934500549" title="PS5" aria-label="PS5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.984 2.596v17.547l3.915 1.261V6.688c0-.69.304-1.151.794-.991.636.18.76.814.76 1.505v5.875c2.441 1.193 4.362-.002 4.362-3.152 0-3.237-1.126-4.675-4.438-5.827-1.307-.448-3.728-1.186-5.39-1.502zm4.656 16.241l6.296-2.275c.715-.258.826-.625.246-.818-.586-.192-1.637-.139-2.357.123l-4.205 1.5V14.98l.24-.085s1.201-.42 2.913-.615c1.696-.18 3.785.03 5.437.661 1.848.601 2.04 1.472 1.576 2.072-.465.6-1.622 1.036-1.622 1.036l-8.544 3.107V18.86zM1.807 18.6c-1.9-.545-2.214-1.668-1.352-2.32.801-.586 2.16-1.052 2.16-1.052l5.615-2.013v2.313L4.205 17c-.705.271-.825.632-.239.826.586.195 1.637.15 2.343-.12L8.247 17v2.074c-.12.03-.256.044-.39.073-1.939.331-3.996.196-6.038-.479z"/></svg></a><a href="https://www.nintendo.com/us/store/products/hamster-on-rails-switch/" title="Switch" aria-label="Switch"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.176 24h3.674c3.376 0 6.15-2.774 6.15-6.15V6.15C24 2.775 21.226 0 17.85 0H14.1c-.074 0-.15.074-.15.15v23.7c-.001.076.075.15.226.15zm4.574-13.199c1.351 0 2.399 1.125 2.399 2.398 0 1.352-1.125 2.4-2.399 2.4-1.35 0-2.4-1.049-2.4-2.4-.075-1.349 1.05-2.398 2.4-2.398zM11.4 0H6.15C2.775 0 0 2.775 0 6.15v11.7C0 21.226 2.775 24 6.15 24h5.25c.074 0 .15-.074.15-.149V.15c.001-.076-.075-.15-.15-.15zM9.676 22.051H6.15c-2.326 0-4.201-1.875-4.201-4.201V6.15c0-2.326 1.875-4.201 4.201-4.201H9.6zM3.75 7.199c0 1.275.975 2.25 2.25 2.25s2.25-.975 2.25-2.25c0-1.273-.975-2.25-2.25-2.25s-2.25.977-2.25 2.25z"/></svg></a></div>
+      </div>
+    </div>
+    <div class="jogo">
+      <img src="assets/diorama.jpg" alt="Diorama Builder" loading="lazy">
+      <div>
+        <h4>Diorama Builder</h4>
+        <p><span>Desenvolvedor Unity</span><span><b>Estúdio:</b> <a class="empresa" href="https://virtualarts.com.br/">Virtual Arts Studio</a></span><span><b>Publicadora:</b> <a class="empresa" href="https://virtualarts.com.br/">Virtual Arts Studio</a></span></p>
+        <div class="lojas"><a href="https://store.steampowered.com/app/1370170/Diorama_Builder/" title="Steam" aria-label="Steam"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zM18.955 8.907c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zM13.682 8.902c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></a><a href="https://store.epicgames.com/pt-BR/p/diorama-builder-ea2613" title="Epic" aria-label="Epic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.500 0h15A2 2 0 0 1 21.500 2v17L12 24l-9.500-5V2a2 2 0 0 1 2-2z"/><text x="12" y="11" font-size="7.800" font-family="Arial Black, Arial, sans-serif" font-weight="900" text-anchor="middle" style="fill:var(--destaque)">EPIC</text><text x="12" y="17" font-size="4.600" font-family="Arial Black, Arial, sans-serif" font-weight="900" text-anchor="middle" style="fill:var(--destaque)">GAMES</text></svg></a></div>
+      </div>
+    </div>
+    <div class="jogo">
+      <img src="assets/bread.png" alt="Bread Slider" loading="lazy">
+      <div>
+        <h4>Bread Slider</h4>
+        <p><span>Desenvolvedor Unity Sênior</span><span><b>Estúdio:</b> <a class="empresa" href="https://www.baltared.com/">BaltaRed Studio</a></span><span><b>Publicadora:</b> <a class="empresa" href="https://www.baltared.com/">BaltaRed Studio</a></span></p>
+        <div class="lojas"><a href="https://play.google.com/store/apps/details?id=com.baltared.breadslider" title="Android" aria-label="Android"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 19c.350-4.300 2.800-7.900 6.450-9.850L4.200 5.300a.750.750 0 0 1 1.300-.750l2.300 3.950a12.200 12.200 0 0 1 8.400 0l2.300-3.950a.750.750 0 0 1 1.300.750l-2.250 3.850C21.200 11.100 23.650 14.700 24 19zm6.500-2.750a1.300 1.300 0 1 0 0-2.600 1.300 1.300 0 0 0 0 2.600zm11 0a1.300 1.300 0 1 0 0-2.600 1.300 1.300 0 0 0 0 2.600z"/></svg></a></div>
+      </div>
+    </div>
+    <div class="jogo">
+      <img src="assets/cat.png" alt="Cat Slider" loading="lazy">
+      <div>
+        <h4>Cat Slider</h4>
+        <p><span>Desenvolvedor Unity Sênior</span><span><b>Estúdio:</b> <a class="empresa" href="https://www.baltared.com/">BaltaRed Studio</a></span><span><b>Publicadora:</b> <a class="empresa" href="https://www.baltared.com/">BaltaRed Studio</a></span></p>
+        <div class="lojas"><a href="https://play.google.com/store/apps/details?id=com.BaltaRed.CatSlider" title="Android" aria-label="Android"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 19c.350-4.300 2.800-7.900 6.450-9.850L4.200 5.300a.750.750 0 0 1 1.300-.750l2.300 3.950a12.200 12.200 0 0 1 8.400 0l2.300-3.950a.750.750 0 0 1 1.300.750l-2.250 3.850C21.200 11.100 23.650 14.700 24 19zm6.500-2.750a1.300 1.300 0 1 0 0-2.600 1.300 1.300 0 0 0 0 2.600zm11 0a1.300 1.300 0 1 0 0-2.600 1.300 1.300 0 0 0 0 2.600z"/></svg></a></div>
+      </div>
+    </div>
+    <div class="jogo">
+      <img src="assets/cube.png" alt="Cube Slider" loading="lazy">
+      <div>
+        <h4>Cube Slider</h4>
+        <p><span>Desenvolvedor Unity Sênior</span><span><b>Estúdio:</b> <a class="empresa" href="https://www.baltared.com/">BaltaRed Studio</a></span><span><b>Publicadora:</b> <a class="empresa" href="https://www.baltared.com/">BaltaRed Studio</a></span></p>
+        <div class="lojas"><a href="https://play.google.com/store/apps/details?id=com.baltared.cubeslider" title="Android" aria-label="Android"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 19c.350-4.300 2.800-7.900 6.450-9.850L4.200 5.300a.750.750 0 0 1 1.300-.750l2.300 3.950a12.200 12.200 0 0 1 8.400 0l2.300-3.950a.750.750 0 0 1 1.300.750l-2.250 3.850C21.200 11.100 23.650 14.700 24 19zm6.500-2.750a1.300 1.300 0 1 0 0-2.600 1.300 1.300 0 0 0 0 2.600zm11 0a1.300 1.300 0 1 0 0-2.600 1.300 1.300 0 0 0 0 2.600z"/></svg></a></div>
+      </div>
+    </div>
+    <div class="jogo">
+      <img src="assets/anomaly.png" alt="Anomaly Echoes" loading="lazy">
+      <div>
+        <h4>Anomaly Echoes</h4>
+        <p><span>Em desenvolvimento</span><span>Desenvolvedor Unity Sênior</span><span><b>Estúdio:</b> <a class="empresa" href="https://www.baltared.com/">BaltaRed Studio</a></span><span><b>Publicadora:</b> <a class="empresa" href="https://www.baltared.com/">BaltaRed Studio</a></span></p>
+        <div class="lojas"><a href="https://store.steampowered.com/app/2849050/Anomaly_Echoes/" title="Steam" aria-label="Steam"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zM18.955 8.907c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zM13.682 8.902c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+    <footer>© 2026 Samuel Sátiro</footer>
+  </main>
+</div>
+
+<script>
+  // Tema claro/escuro, lembrado entre visitas
+  const raiz = document.documentElement;
+  // (o try evita que a página trave se o navegador bloquear o armazenamento)
+  try { raiz.dataset.tema = localStorage.getItem("tema") || "escuro"; } catch {}
+  document.getElementById("tema").onclick = () => {
+    raiz.dataset.tema = raiz.dataset.tema === "claro" ? "escuro" : "claro";
+    try { localStorage.setItem("tema", raiz.dataset.tema); } catch {}
+  };
+
+  // Efeito 3D: os cards inclinam seguindo o mouse
+  if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    document.querySelectorAll(".jogo, .curso").forEach(card => {
+      card.onmousemove = e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = `perspective(700px) rotateX(${-y * 9}deg) rotateY(${x * 9}deg) translateY(-4px)`;
+      };
+      card.onmouseleave = () => card.style.transform = "";
+    });
+  }
+
+  // Português / inglês: troca os textos e lembra a escolha
+  const ingles = {
+    "Desenvolvedor Unity Sênior": "Senior Unity Developer",
+    "Desenvolvedor Unity": "Unity Developer",
+    "Baixar currículo": "Download résumé",
+    "Sobre mim": "About me",
+    "Integro APIs como PlayFab, Steam e Epic Store, e já trabalhei em projetos Web3/Blockchain. Tenho domínio de controle de versão com Unity Version Control (PlasticSCM), GitHub e GitLab.":
+      "I integrate APIs such as PlayFab, Steam and Epic Store, and I have worked on Web3/Blockchain projects. I am proficient in version control with Unity Version Control (PlasticSCM), GitHub and GitLab.",
+    "Desenvolvo sistemas 2D e 3D, com foco em configurar e otimizar URP e HDRP. Trabalho com Scrum e crio ferramentas e automações para aumentar a produtividade do time.":
+      "I build 2D and 3D systems, focusing on setting up and optimizing URP and HDRP. I work with Scrum and create tools and automations that make the team more productive.",
+    "Programação Modular": "Modular Programming",
+    "Do Zero ao Indie: aprenda um jeito de criar e reaproveitar códigos.": "Do Zero ao Indie: learn a way to write and reuse code. (Course in Portuguese)",
+    "Quero conhecer o curso": "See the course",
+    "Jogos próprios e co-desenvolvimento desde 2021.": "Original games and co-development since 2021.",
+    "Estúdio:": "Studio:",
+    "Publicadora:": "Publisher:",
+    "Em desenvolvimento": "In development"
+  };
+  const textos = [];
+  const andar = document.createTreeWalker(document.querySelector(".pagina") || document.body, NodeFilter.SHOW_TEXT);
+  while (andar.nextNode()) {
+    const no = andar.currentNode, original = no.nodeValue;
+    const chave = original.trim().replace(/\s+/g, " ");
+    if (ingles[chave]) textos.push({ no, original, traduzido: original.replace(original.trim(), () => ingles[chave]) });
+  }
+  const tituloPt = document.title;
+  function mudarIdioma(idioma) {
+    const en = idioma === "en";
+    textos.forEach(t => t.no.nodeValue = en ? t.traduzido : t.original);
+    raiz.lang = en ? "en" : "pt-BR";
+    document.title = en ? "Samuel Sátiro — Senior Unity Developer" : tituloPt;
+    document.getElementById("tema").setAttribute("aria-label", en ? "Change theme" : "Trocar tema");
+    document.querySelectorAll("[data-idioma]").forEach(b => b.setAttribute("aria-pressed", b.dataset.idioma === idioma));
+    try { localStorage.setItem("idioma", idioma); } catch {}
+  }
+  document.querySelectorAll("[data-idioma]").forEach(b => b.onclick = () => mudarIdioma(b.dataset.idioma));
+  try { if (localStorage.getItem("idioma") === "en") mudarIdioma("en"); } catch {}
+</script>
+</body>
+</html>
