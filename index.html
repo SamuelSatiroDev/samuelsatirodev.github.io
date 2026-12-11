@@ -413,6 +413,24 @@
   .pagina main section.curso .botao, .pagina main section.curso .estudio a.botao,
   .controles #tema, .controles .idioma, .mais { border-radius: var(--canto); }
   .controles .idioma button { border-radius: calc(var(--canto) - 2px); }
+
+  /* fundo roxo escuro, mais claro no centro, como no primeiro exemplo */
+  :root:not([data-tema="claro"]) { --fundo: #151419; --centro: #1f1d27; --cantos: #0b0a0e; --card: #1c1b22; }
+  :root:not([data-tema="claro"]) .pagina main section.curso.caixa { background: #1c1d22; }
+  :root:not([data-tema="claro"]) .perfil nav a, :root:not([data-tema="claro"]) .controles #tema,
+  :root:not([data-tema="claro"]) .controles .idioma { background: #302e39; }
+
+  /* rodapé */
+  footer b { color: var(--texto); letter-spacing: .3px; }
+  footer a { color: inherit; text-underline-offset: 3px; }
+  footer a:hover { color: var(--titulo); }
+  @media (min-width: 721px) {
+    .pagina { height: calc(100vh - 28px); height: calc(100dvh - 28px); }
+    .pagina main footer { display: block; position: fixed; left: 0; right: 0; bottom: 0; height: 28px; line-height: 24px; margin: 0; }
+    .pagina main .jogos { padding-bottom: 6px; }
+    .pagina main .jogos .jogo:first-child { height: clamp(146px, 18.7vh, 214px); }
+    .pagina main .jogos .jogo:not(:first-child) img { height: clamp(44px, calc(29vh - 168px), 116px); }
+  }
 </style>
 </head>
 <body>
@@ -526,7 +544,7 @@
     </div>
   </section>
 
-    <footer>© 2026 Samuel Sátiro</footer>
+    <footer><b>SAMUEL.</b> · <a href="mailto:samuelsatirocontato@gmail.com">samuelsatirocontato@gmail.com</a> · <span>© 2026 Samuel Sátiro</span></footer>
   </main>
 </div>
 
