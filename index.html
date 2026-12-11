@@ -480,6 +480,21 @@
   /* título "Sobre mim" dentro da caixa */
   .pagina aside section.texto { margin-top: 20px; }
   .pagina aside section.texto .sobre-titulo { margin: 0 0 8px; padding: 0; font-size: 16px; color: var(--texto); }
+
+  /* computador: tamanhos fixos (os de 100%); em janelas menores a página inteira encolhe por igual */
+  @media (min-width: 721px) {
+    .pagina, .controles { zoom: var(--escala, 1); }
+    .pagina { height: calc(100vh / var(--escala, 1) - 40px); height: calc(100dvh / var(--escala, 1) - 40px); grid-template-columns: 300px minmax(0, 1fr); gap: 36px; }
+    .pagina aside { padding-top: 16px; }
+    .pagina main .jogos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pagina main section.curso.caixa { height: 214px; }
+    .pagina main .jogos .jogo:first-child { height: 178px; }
+    .pagina main .jogos .jogo:not(:first-child) img { height: 104px; }
+    body::before {
+      -webkit-mask-image: radial-gradient(ellipse calc(620px * var(--escala, 1)) calc(560px * var(--escala, 1)) at calc(50% - 380px * var(--escala, 1)) calc(170px * var(--escala, 1)), #000 0%, #0008 40%, transparent 100%);
+              mask-image: radial-gradient(ellipse calc(620px * var(--escala, 1)) calc(560px * var(--escala, 1)) at calc(50% - 380px * var(--escala, 1)) calc(170px * var(--escala, 1)), #000 0%, #0008 40%, transparent 100%);
+    }
+  }
 </style>
 </head>
 <body>
@@ -692,6 +707,16 @@
     if (lado && lado.scrollHeight > lado.clientHeight) return;
     areaJogos.scrollTop += e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
   }, { passive: true });
+</script>
+<script>
+  // encolhe a página toda na mesma proporção para caber na janela (zoom 125%, 150%...)
+  const ajustarEscala = () => {
+    const escala = innerWidth > 720 ? Math.max(.45, Math.min(1, innerHeight / 940, innerWidth / 1180)) : 1;
+    document.documentElement.style.setProperty("--escala", escala.toFixed(4));
+    atualizarSeta();
+  };
+  addEventListener("resize", ajustarEscala);
+  ajustarEscala();
 </script>
 </body>
 </html>
