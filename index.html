@@ -431,6 +431,39 @@
     .pagina main .jogos .jogo:first-child { height: clamp(146px, 18.7vh, 214px); }
     .pagina main .jogos .jogo:not(:first-child) img { height: clamp(42px, calc(29vh - 172px), 116px); }
   }
+
+  /* roxo do selo Unity: face clara passando para a escura (para voltar ao sólido, apague este bloco) */
+  :root { --roxo-selo: linear-gradient(135deg, #9c3cfd 0%, #9636f7 28%, #6a0aca 68%, #6201c2 100%); }
+  :root:not([data-tema="claro"]) { --titulo: #9c3cfd; --destaque: #9c3cfd; }
+  .pagina aside a.botao, .pagina main section.curso > div > a.botao,
+  .pagina main .jogos .jogo .lojas a, .pagina main section.curso .estudio a.botao,
+  .controles .idioma button[aria-pressed="true"], .mais { --botao: #6a0aca; background: var(--roxo-selo); color: #fff; }
+  .pagina aside a.botao, .pagina main section.curso > div > a.botao,
+  .pagina main .jogos .jogo .lojas a, .pagina main section.curso .estudio a.botao { box-shadow: 0 3px 0 #3f007d; }
+  .pagina aside a.botao:hover, .pagina main section.curso > div > a.botao:hover,
+  .pagina main section.curso .estudio a.botao:hover { box-shadow: 0 5px 0 #3f007d; }
+  .pagina aside a.botao:active, .pagina main section.curso > div > a.botao:active { box-shadow: 0 0 0 #3f007d; }
+  .pagina main .jogos .jogo a.empresa { color: #b068ff; }
+  [data-tema="claro"] .pagina main .jogos .jogo:not(:first-child) a.empresa { color: #6201c2; }
+  .pagina main .jogos .jogo:first-child a.empresa { color: #d2b3ff; }
+  .pagina main .jogos .jogo:first-child { background: linear-gradient(135deg, #4d0b99, #25024d); }
+
+  /* fundo só com bolinhas: apagadas no geral e mais claras perto da foto */
+  :root { --bolinha: #ffffff08; --bolinha-perto: #ffffff2b; }
+  [data-tema="claro"] { --bolinha: #0000000d; --bolinha-perto: #0000002b; }
+  body { background-image: radial-gradient(var(--bolinha) 1.3px, transparent 1.4px); background-size: 22px 22px; background-attachment: fixed; }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(var(--bolinha-perto) 1.3px, transparent 1.4px); background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 620px 560px at calc(50% - 380px) 170px, #000 0%, #0008 40%, transparent 100%);
+            mask-image: radial-gradient(ellipse 620px 560px at calc(50% - 380px) 170px, #000 0%, #0008 40%, transparent 100%);
+  }
+  @media (max-width: 720px) {
+    body::before {
+      -webkit-mask-image: radial-gradient(ellipse 420px 460px at 50% 180px, #000 0%, #0008 40%, transparent 100%);
+              mask-image: radial-gradient(ellipse 420px 460px at 50% 180px, #000 0%, #0008 40%, transparent 100%);
+    }
+  }
 </style>
 </head>
 <body>
