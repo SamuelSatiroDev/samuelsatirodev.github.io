@@ -464,6 +464,18 @@
               mask-image: radial-gradient(ellipse 420px 460px at 50% 180px, #000 0%, #0008 40%, transparent 100%);
     }
   }
+
+  /* ícones das lojas sem botão: só o desenho, em roxo */
+  .pagina main .jogos .jogo .lojas a[title] { background: none; box-shadow: none; color: #a855ff; --botao: var(--card); transition: color .15s, transform .15s; }
+  .pagina main .jogos .jogo .lojas a[title]:hover { color: #d2b3ff; box-shadow: none; transform: translateY(-2px); }
+  .pagina main .jogos .jogo:first-child .lojas a[title] { color: #c797ff; }
+  .pagina main .jogos .jogo:first-child .lojas a[title]:hover { color: #fff; }
+  [data-tema="claro"] .pagina main .jogos .jogo:not(:first-child) .lojas a[title] { color: #6a0aca; }
+  [data-tema="claro"] .pagina main .jogos .jogo:not(:first-child) .lojas a[title]:hover { color: #9c3cfd; }
+  .pagina main .jogos .jogo:not(:first-child) .lojas a[title] svg { width: 23px; height: 23px; max-width: 90%; }
+  .pagina main .jogos .jogo:not(:first-child) .lojas a[title="GOG"] svg { width: 25px; height: 25px; max-width: 98%; }
+  .pagina main .jogos .jogo:first-child .lojas a[title] svg { width: 30px; height: 30px; }
+  .pagina main .jogos .jogo:first-child .lojas a[title="GOG"] svg { width: 33px; height: 33px; }
 </style>
 </head>
 <body>
