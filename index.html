@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Samuel Sátiro — Desenvolvedor Unity Sênior</title>
+<title>Samuel Sátiro | Unity Dev</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="alternate icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
@@ -718,7 +718,7 @@
     const en = idioma === "en";
     textos.forEach(t => t.no.nodeValue = en ? t.traduzido : t.original);
     raiz.lang = en ? "en" : "pt-BR";
-    document.title = en ? "Samuel Sátiro — Senior Unity Developer" : tituloPt;
+    document.title = en ? "Samuel Sátiro | Unity Dev" : tituloPt;
     atributos.forEach(a => a.el.setAttribute(a.nome, en ? rotulos[a.original] : a.original));
     document.querySelectorAll("[data-idioma]").forEach(b => b.setAttribute("aria-pressed", b.dataset.idioma === idioma));
     try { localStorage.setItem("idioma", idioma); } catch {}
